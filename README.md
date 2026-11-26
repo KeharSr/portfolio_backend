@@ -45,6 +45,8 @@ Prisma is created; relative upload directories resolve from the project root.
 
 ## Getting started
 
+Use Node.js 20 or newer (the Neon S3 SDK requires Node.js 20+).
+
 ```bash
 cp .env.example .env          # set DATABASE_URL and JWT_SECRET
 npm install
@@ -56,7 +58,7 @@ npm run dev                   # http://localhost:5000/api
 Other scripts: `npm start`, `npm run prisma:deploy` (production migrations), `npm run prisma:studio`.
 
 Run `npm test` for the regression suite. It uses Node's built-in test runner and
-does not need PostgreSQL or Cloudinary. On Windows PowerShell with script execution
+does not need PostgreSQL or Neon storage credentials. On Windows PowerShell with script execution
 disabled, use `npm.cmd test` and `npm.cmd run dev`. Database migrations and seed data
 still require your configured PostgreSQL instance.
 
@@ -168,7 +170,7 @@ const { data } = await res.json(); // data.url → use as imageUrl
 - **Allowed types:** PNG, JPEG, GIF, WebP, AVIF, ICO, SVG and PDF (for a resume). The type is checked from the file's bytes, not its name. SVGs containing scripts or event handlers are rejected.
 - **Size limit:** `MAX_UPLOAD_MB` (default 5 MB) per file.
 - **`folder`** is optional and only organizes files. Suggested values: `avatars`, `icons`, `logos`, `projects`, `gallery`, `documents`.
-- **Serving:** files are public at `/uploads/<folder>/<uuid>.<ext>`, with CORS and `Cross-Origin-Resource-Policy: cross-origin`, so a frontend on another domain can show them. They are cached for a year, which is safe because every upload gets a new name.
+- **Serving:** local files are public at `/uploads/<folder>/<uuid>.<ext>`, with CORS and `Cross-Origin-Resource-Policy: cross-origin`, so a frontend on another domain can show them. Cloud providers return their own absolute URLs. Files are cached for a year, which is safe because every upload gets a new name.
 - **Fields that take an uploaded URL:**
 
   | Model | Fields |
@@ -184,7 +186,49 @@ const { data } = await res.json(); // data.url → use as imageUrl
   `icon` fields accept either an uploaded file URL or an icon-library name such as `"FaGithub"`. The frontend decides which one it is, for example by checking whether the value starts with `http` or `/`.
 - **Absolute URLs:** set `PUBLIC_URL` (e.g. `https://api.example.com`) in production so URLs use your real domain. Behind a proxy, also set `TRUST_PROXY=true`.
 - **Deleting** a media record also deletes the file. Records that still point at its URL are not changed.
-- **Hosting:** by default files are saved to local disk (`UPLOAD_DIR`). On hosts with temporary disks, such as Render's free tier or Heroku, set `CLOUDINARY_URL` so files go to Cloudinary instead and `url` is a permanent `https://res.cloudinary.com/...` link. Set the same `CLOUDINARY_URL` locally too, so images uploaded from your machine also work on the live site.
+- **Hosting:** use Neon Object Storage when the host has temporary disk storage. When `NEON_STORAGE_BUCKET` is set, uploads use Neon; otherwise they use local `UPLOAD_DIR`. Incomplete Neon configuration fails at startup rather than saving files to temporary disk.
+
+### Neon Object Storage
+
+In Neon Console, choose the same project and branch as your backend database,
+then open **Object storage** and create a bucket such as `portfolio-assets` with
+access level **public_read**. This bucket holds public portfolio images and
+resumes. A private bucket will return 403 for the permanent image URLs this app
+uses. Neon bucket access levels cannot be changed after creation; create a new
+public bucket if needed. See [Neon bucket setup](https://neon.com/docs/storage/buckets).
+
+Create a branch-scoped credential with `storage:write` access (includes read).
+Copy its `token_id` as the access key and `s3_secret_access_key` as the secret.
+Use the branch's storage endpoint, not the Postgres hostname. These credentials
+are for Neon and do not require an AWS account. See
+[Neon storage credentials](https://neon.com/docs/storage/authentication).
+
+Configure these variables in root `.env` locally and in the deployed backend's
+environment settings. Keep the credentials on the backend:
+
+```dotenv
+NEON_STORAGE_BUCKET=portfolio-assets
+AWS_ENDPOINT_URL_S3=https://YOUR-BRANCH-STORAGE-ENDPOINT
+AWS_REGION=YOUR-STORAGE-REGION
+AWS_ACCESS_KEY_ID=YOUR-NEON-CREDENTIAL-TOKEN-ID
+AWS_SECRET_ACCESS_KEY=YOUR-NEON-S3-SECRET
+# Optional full public bucket root when using a CDN/custom domain:
+NEON_STORAGE_PUBLIC_URL=
+```
+
+Restart the backend, upload through the existing admin panel or `POST /api/media`,
+and open the returned `data.url` without authentication to check public reads.
+New files are uploaded to Neon with their detected MIME type. The existing upload
+validation, database metadata and deletion flow also apply to Neon. The bucket
+must already exist; the app does not create buckets or change their access.
+
+Existing files are not transferred automatically when switching
+providers. Copy them into Neon under the same media keys before switching, and
+update stored profile/project/section URLs to the new public URLs. Media URLs
+are computed using the active provider; there is no per-record provider field.
+Use the same Neon branch/bucket locally and on the server if uploads should be
+shared. For public assets with heavy traffic, Neon recommends putting a CDN in
+front of the storage endpoint.
 
 ## Responses
 

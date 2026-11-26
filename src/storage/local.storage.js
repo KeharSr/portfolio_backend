@@ -4,7 +4,7 @@ import { uploadDir } from '../config/env.js';
 
 /**
  * Stores files on the local disk under UPLOAD_DIR; app.js serves them at /uploads.
- * To move to S3/Cloudinary later, write another module with the same
+ * To add another storage provider, write a module with the same
  * save/remove/publicPath interface and export it from storage/index.js.
  */
 const resolveKey = (key) => {

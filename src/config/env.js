@@ -26,13 +26,19 @@ const env = {
   publicUrl: (process.env.PUBLIC_URL || '').replace(/\/+$/, ''),
   uploadDir: path.resolve(projectRoot, process.env.UPLOAD_DIR || 'uploads'),
   maxUploadBytes: (Number(process.env.MAX_UPLOAD_MB) || 5) * 1024 * 1024,
-  // When set, uploads go to Cloudinary instead of UPLOAD_DIR.
-  cloudinaryUrl: process.env.CLOUDINARY_URL || '',
-  cloudinaryFolder: process.env.CLOUDINARY_FOLDER || 'portfolio',
+  // When set, uploads go to Neon instead of local disk.
+  neonStorageBucket: process.env.NEON_STORAGE_BUCKET || '',
+  neonStorageEndpoint: process.env.AWS_ENDPOINT_URL_S3 || '',
+  neonStorageRegion: process.env.AWS_REGION || '',
+  neonStorageAccessKey: process.env.AWS_ACCESS_KEY_ID || '',
+  neonStorageSecretKey: process.env.AWS_SECRET_ACCESS_KEY || '',
+  neonStoragePublicUrl: process.env.NEON_STORAGE_PUBLIC_URL || '',
   trustProxy: process.env.TRUST_PROXY === 'true',
 };
 
 export const {
   nodeEnv, port, jwtSecret, jwtExpiresIn, corsOrigin, allowRegistration,
-  publicUrl, uploadDir, maxUploadBytes, cloudinaryUrl, cloudinaryFolder, trustProxy,
+  publicUrl, uploadDir, maxUploadBytes, trustProxy,
+  neonStorageBucket, neonStorageEndpoint, neonStorageRegion, neonStorageAccessKey,
+  neonStorageSecretKey, neonStoragePublicUrl,
 } = env;

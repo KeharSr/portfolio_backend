@@ -42,7 +42,7 @@ class MediaService {
     try {
       for (const { file, type } of inspected) {
         const key = `${folder}/${crypto.randomUUID()}.${type.ext}`;
-        await storage.save(key, file.buffer);
+        await storage.save(key, file.buffer, { contentType: type.mime });
         saved.push(key);
 
         const media = await mediaRepository.create({

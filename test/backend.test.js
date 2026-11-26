@@ -6,7 +6,7 @@ import { test } from 'node:test';
 process.env.NODE_ENV = 'test';
 process.env.DATABASE_URL = 'postgresql://test:test@localhost:5432/portfolio_test';
 process.env.JWT_SECRET = 'test-only-secret';
-process.env.CLOUDINARY_URL = '';
+process.env.NEON_STORAGE_BUCKET = '';
 
 const { default: app } = await import('../src/app.js');
 const { default: BaseService } = await import('../src/services/base.service.js');
