@@ -1,11 +1,11 @@
-const { Router } = require('express');
-const crudRouter = require('./crudRouter');
-const sectionController = require('../controllers/section.controller');
-const itemController = require('../controllers/sectionItem.controller');
-const validate = require('../middlewares/validate');
-const { requireAuth, optionalAuth } = require('../middlewares/auth');
-const { z, reorderSchema } = require('../validators/common');
-const { section, sectionItem } = require('../validators');
+import { Router } from 'express';
+import crudRouter from './crudRouter.js';
+import sectionController from '../controllers/section.controller.js';
+import * as itemController from '../controllers/sectionItem.controller.js';
+import validate from '../middlewares/validate.js';
+import { requireAuth, optionalAuth } from '../middlewares/auth.js';
+import { z, reorderSchema } from '../validators/common.js';
+import { section, sectionItem } from '../validators/index.js';
 
 const sectionParam = z.object({ sectionId: z.uuid() });
 const itemParams = z.object({ sectionId: z.uuid(), id: z.uuid() });
@@ -27,4 +27,4 @@ const router = crudRouter(sectionController, section, {
   },
 });
 
-module.exports = router;
+export default router;

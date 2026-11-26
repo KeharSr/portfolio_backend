@@ -1,4 +1,4 @@
-const BaseRepository = require('./base.repository');
+import BaseRepository from './base.repository.js';
 
 class ProfileRepository extends BaseRepository {
   constructor() {
@@ -11,4 +11,4 @@ class ProfileRepository extends BaseRepository {
   }
 }
 
-module.exports = new ProfileRepository();
+export default new ProfileRepository();

@@ -1,6 +1,6 @@
-const path = require('path');
-const { v2: cloudinary } = require('cloudinary');
-const { cloudinaryUrl, cloudinaryFolder } = require('../config/env');
+import path from 'node:path';
+import { v2 as cloudinary } from 'cloudinary';
+import { cloudinaryUrl, cloudinaryFolder } from '../config/env.js';
 
 
 cloudinary.config({ cloudinary_url: cloudinaryUrl, secure: true, urlAnalytics: false });
@@ -36,4 +36,4 @@ const publicPath = (key) => {
   return cloudinary.url(publicId, { resource_type: resourceType, format, secure: true });
 };
 
-module.exports = { save, remove, publicPath };
+export { save, remove, publicPath };

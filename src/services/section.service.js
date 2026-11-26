@@ -1,7 +1,6 @@
-const BaseService = require('./base.service');
-const ApiError = require('../utils/ApiError');
-const uniqueSlug = require('./uniqueSlug');
-const { sectionRepository } = require('../repositories');
+import SlugService from './slug.service.js';
+import ApiError from '../utils/ApiError.js';
+import sectionRepository from '../repositories/section.repository.js';
 
 const itemsInclude = (includeHidden) => ({
   items: {
@@ -10,17 +9,9 @@ const itemsInclude = (includeHidden) => ({
   },
 });
 
-class SectionService extends BaseService {
+class SectionService extends SlugService {
   constructor() {
     super(sectionRepository, { name: 'Section', filterableFields: ['type'] });
-  }
-
-  async prepareData(data, existing) {
-    const result = { ...data };
-    if (data.slug || (!existing && data.title)) {
-      result.slug = await uniqueSlug(this.repository, data.slug || data.title, existing?.id);
-    }
-    return result;
   }
 
   list({ query, includeHidden = false } = {}) {
@@ -38,13 +29,9 @@ class SectionService extends BaseService {
     return section;
   }
 
-  async getBySlug(slug, { includeHidden = false } = {}) {
-    const section = await this.repository.findBySlug(slug, { include: itemsInclude(includeHidden) });
-    if (!section || (!includeHidden && !section.isVisible)) {
-      throw ApiError.notFound('Section not found');
-    }
-    return section;
+  getBySlug(slug, { includeHidden = false } = {}) {
+    return super.getBySlug(slug, { includeHidden, include: itemsInclude(includeHidden) });
   }
 }
 
-module.exports = new SectionService();
+export default new SectionService();

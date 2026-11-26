@@ -1,8 +1,8 @@
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const ApiError = require('../utils/ApiError');
-const { jwtSecret, jwtExpiresIn, allowRegistration } = require('../config/env');
-const { userRepository } = require('../repositories');
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import ApiError from '../utils/ApiError.js';
+import { jwtSecret, jwtExpiresIn, allowRegistration } from '../config/env.js';
+import userRepository from '../repositories/user.repository.js';
 
 const sanitize = ({ password, ...user }) => user;
 
@@ -51,4 +51,4 @@ class AuthService {
   }
 }
 
-module.exports = new AuthService();
+export default new AuthService();

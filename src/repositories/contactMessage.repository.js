@@ -1,4 +1,4 @@
-const BaseRepository = require('./base.repository');
+import BaseRepository from './base.repository.js';
 
 class ContactMessageRepository extends BaseRepository {
   constructor() {
@@ -6,4 +6,4 @@ class ContactMessageRepository extends BaseRepository {
   }
 }
 
-module.exports = new ContactMessageRepository();
+export default new ContactMessageRepository();

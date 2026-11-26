@@ -1,9 +1,9 @@
-const crypto = require('crypto');
-const { imageSize } = require('image-size');
-const ApiError = require('../utils/ApiError');
-const { detectFileType, svgIsUnsafe } = require('../utils/fileType');
-const storage = require('../storage');
-const { mediaRepository } = require('../repositories');
+import crypto from 'node:crypto';
+import { imageSize } from 'image-size';
+import ApiError from '../utils/ApiError.js';
+import { detectFileType, svgIsUnsafe } from '../utils/fileType.js';
+import storage from '../storage/index.js';
+import mediaRepository from '../repositories/media.repository.js';
 
 const readDimensions = (buffer, ext) => {
   if (ext === 'pdf') return {};
@@ -97,4 +97,4 @@ class MediaService {
   }
 }
 
-module.exports = new MediaService();
+export default new MediaService();

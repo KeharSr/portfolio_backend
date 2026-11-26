@@ -1,4 +1,4 @@
-const BaseRepository = require('./base.repository');
+import BaseRepository from './base.repository.js';
 
 class SiteSettingRepository extends BaseRepository {
   constructor() {
@@ -20,6 +20,12 @@ class SiteSettingRepository extends BaseRepository {
   deleteByKey(key) {
     return this.model.delete({ where: { key } });
   }
+
+  bulkUpsert(entries) {
+    return this.prisma.$transaction(
+      Object.entries(entries).map(([key, value]) => this.upsertByKey(key, { value })),
+    );
+  }
 }
 
-module.exports = new SiteSettingRepository();
+export default new SiteSettingRepository();

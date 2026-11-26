@@ -1,10 +1,10 @@
-const { Router } = require('express');
-const controller = require('../controllers/media.controller');
-const upload = require('../middlewares/upload');
-const validate = require('../middlewares/validate');
-const { requireAuth } = require('../middlewares/auth');
-const { idParam } = require('../validators/common');
-const { media } = require('../validators');
+import { Router } from 'express';
+import * as controller from '../controllers/media.controller.js';
+import upload from '../middlewares/upload.js';
+import validate from '../middlewares/validate.js';
+import { requireAuth } from '../middlewares/auth.js';
+import { idParam } from '../validators/common.js';
+import { media } from '../validators/index.js';
 
 const router = Router();
 
@@ -17,4 +17,4 @@ router.get('/:id', validate(idParam, 'params'), controller.getById);
 router.patch('/:id', validate(idParam, 'params'), validate(media.update), controller.update);
 router.delete('/:id', validate(idParam, 'params'), controller.remove);
 
-module.exports = router;
+export default router;

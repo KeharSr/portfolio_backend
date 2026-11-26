@@ -1,6 +1,6 @@
-const BaseController = require('./base.controller');
-const { projectService } = require('../services');
-const { success } = require('../utils/response');
+import BaseController from './base.controller.js';
+import projectService from '../services/project.service.js';
+import { success } from '../utils/response.js';
 
 class ProjectController extends BaseController {
   getBySlug = async (req, res) => {
@@ -11,4 +11,4 @@ class ProjectController extends BaseController {
   };
 }
 
-module.exports = new ProjectController(projectService);
+export default new ProjectController(projectService);

@@ -1,8 +1,8 @@
-const { profileRepository } = require('../repositories');
-const crud = require('./crud.services');
-const projectService = require('./project.service');
-const sectionService = require('./section.service');
-const siteSettingService = require('./siteSetting.service');
+import profileRepository from '../repositories/profile.repository.js';
+import * as crud from './crud.services.js';
+import projectService from './project.service.js';
+import sectionService from './section.service.js';
+import siteSettingService from './siteSetting.service.js';
 
 // Aggregates every visible section so the frontend can render the site in one request.
 class PortfolioService {
@@ -49,4 +49,4 @@ class PortfolioService {
   }
 }
 
-module.exports = new PortfolioService();
+export default new PortfolioService();

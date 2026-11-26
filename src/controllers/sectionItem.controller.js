@@ -1,6 +1,6 @@
-const BaseController = require('./base.controller');
-const { sectionItemService } = require('../services');
-const { success } = require('../utils/response');
+import BaseController from './base.controller.js';
+import sectionItemService from '../services/sectionItem.service.js';
+import { success } from '../utils/response.js';
 
 const service = sectionItemService;
 
@@ -37,4 +37,4 @@ const reorder = async (req, res) => {
   success(res, data, 200, 'Order updated');
 };
 
-module.exports = { list, getById, create, update, remove, reorder };
+export { list, getById, create, update, remove, reorder };

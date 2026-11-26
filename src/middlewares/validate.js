@@ -1,4 +1,4 @@
-const ApiError = require('../utils/ApiError');
+import ApiError from '../utils/ApiError.js';
 
 // Validates req[source] against a zod schema and replaces it with the parsed value.
 const validate = (schema, source = 'body') => (req, res, next) => {
@@ -15,4 +15,4 @@ const validate = (schema, source = 'body') => (req, res, next) => {
   next();
 };
 
-module.exports = validate;
+export default validate;

@@ -1,4 +1,4 @@
-const BaseRepository = require('./base.repository');
+import BaseRepository from './base.repository.js';
 
 class SocialLinkRepository extends BaseRepository {
   constructor() {
@@ -6,4 +6,4 @@ class SocialLinkRepository extends BaseRepository {
   }
 }
 
-module.exports = new SocialLinkRepository();
+export default new SocialLinkRepository();

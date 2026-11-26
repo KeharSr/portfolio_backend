@@ -1,6 +1,6 @@
-const { Prisma } = require('@prisma/client');
-const ApiError = require('../utils/ApiError');
-const { nodeEnv } = require('../config/env');
+import { Prisma } from '@prisma/client';
+import ApiError from '../utils/ApiError.js';
+import { nodeEnv } from '../config/env.js';
 
 const notFound = (req, res, next) => {
   next(ApiError.notFound(`Route ${req.method} ${req.originalUrl} not found`));
@@ -34,4 +34,4 @@ const errorHandler = (err, req, res, next) => {
   });
 };
 
-module.exports = { notFound, errorHandler };
+export { notFound, errorHandler };

@@ -6,4 +6,4 @@ const slugify = (text) =>
     .replace(/[\s_-]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
-module.exports = slugify;
+export default slugify;

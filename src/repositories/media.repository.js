@@ -1,4 +1,4 @@
-const BaseRepository = require('./base.repository');
+import BaseRepository from './base.repository.js';
 
 class MediaRepository extends BaseRepository {
   constructor() {
@@ -6,4 +6,4 @@ class MediaRepository extends BaseRepository {
   }
 }
 
-module.exports = new MediaRepository();
+export default new MediaRepository();

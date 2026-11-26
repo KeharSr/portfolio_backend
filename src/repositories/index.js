@@ -1,17 +1,15 @@
-module.exports = {
-  userRepository: require('./user.repository'),
-  profileRepository: require('./profile.repository'),
-  siteSettingRepository: require('./siteSetting.repository'),
-  socialLinkRepository: require('./socialLink.repository'),
-  skillRepository: require('./skill.repository'),
-  experienceRepository: require('./experience.repository'),
-  educationRepository: require('./education.repository'),
-  projectRepository: require('./project.repository'),
-  certificationRepository: require('./certification.repository'),
-  serviceRepository: require('./service.repository'),
-  testimonialRepository: require('./testimonial.repository'),
-  sectionRepository: require('./section.repository'),
-  sectionItemRepository: require('./sectionItem.repository'),
-  contactMessageRepository: require('./contactMessage.repository'),
-  mediaRepository: require('./media.repository'),
-};
+export { default as userRepository } from './user.repository.js';
+export { default as profileRepository } from './profile.repository.js';
+export { default as siteSettingRepository } from './siteSetting.repository.js';
+export { default as socialLinkRepository } from './socialLink.repository.js';
+export { default as skillRepository } from './skill.repository.js';
+export { default as experienceRepository } from './experience.repository.js';
+export { default as educationRepository } from './education.repository.js';
+export { default as projectRepository } from './project.repository.js';
+export { default as certificationRepository } from './certification.repository.js';
+export { default as serviceRepository } from './service.repository.js';
+export { default as testimonialRepository } from './testimonial.repository.js';
+export { default as sectionRepository } from './section.repository.js';
+export { default as sectionItemRepository } from './sectionItem.repository.js';
+export { default as contactMessageRepository } from './contactMessage.repository.js';
+export { default as mediaRepository } from './media.repository.js';

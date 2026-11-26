@@ -1,6 +1,6 @@
-const BaseController = require('./base.controller');
-const { contactMessageService } = require('../services');
-const { success } = require('../utils/response');
+import BaseController from './base.controller.js';
+import contactMessageService from '../services/contactMessage.service.js';
+import { success } from '../utils/response.js';
 
 class ContactMessageController extends BaseController {
   create = async (req, res) => {
@@ -14,4 +14,4 @@ class ContactMessageController extends BaseController {
   };
 }
 
-module.exports = new ContactMessageController(contactMessageService);
+export default new ContactMessageController(contactMessageService);

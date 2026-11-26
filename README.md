@@ -11,6 +11,7 @@ The code follows a **route → controller → service → repository** layout:
 prisma/
   schema.prisma          # database models
   seed.js                # admin user + starter content
+server.js                # HTTP listener, signals and graceful shutdown
 src/
   config/                # env + Prisma client
   routes/                # URL → middleware → controller wiring
@@ -20,11 +21,27 @@ src/
   validators/            # zod request schemas
   middlewares/           # auth, validation, error handling
   utils/
-  app.js / server.js
+  app.js                 # Express setup; importing it does not open a port
+test/
+  backend.test.js        # HTTP smoke checks and service regressions (no database needed)
 ```
 
 Most sections share generic `BaseRepository`, `BaseService` and `BaseController` classes and a `crudRouter`.
 Resources that need extra behavior extend them. For example, projects and sections generate slugs, and experience and education validate their dates.
+
+The project uses native ES modules (`"type": "module"`). Use `import` / `export`
+and include `.js` on relative imports, including explicit `index.js` for directory
+entry points. Internal modules import their dependencies directly; `index.js`
+files group exports or compose routes and stay alongside those modules in `src`.
+Projects and sections share `SlugService`; experience and education share the same
+date-range service. The portfolio endpoint runs its independent reads concurrently.
+Section reordering reads only the requested IDs, and bulk settings writes commit
+in a single database transaction.
+
+Keep startup in root `server.js` and application code in `src/app.js`. A second root
+`index.js` is unnecessary. Shutdown drains HTTP requests and disconnects Prisma,
+with a ten-second timeout. Environment configuration loads the root `.env` before
+Prisma is created; relative upload directories resolve from the project root.
 
 ## Getting started
 
@@ -37,6 +54,11 @@ npm run dev                   # http://localhost:5000/api
 ```
 
 Other scripts: `npm start`, `npm run prisma:deploy` (production migrations), `npm run prisma:studio`.
+
+Run `npm test` for the regression suite. It uses Node's built-in test runner and
+does not need PostgreSQL or Cloudinary. On Windows PowerShell with script execution
+disabled, use `npm.cmd test` and `npm.cmd run dev`. Database migrations and seed data
+still require your configured PostgreSQL instance.
 
 ## Auth
 

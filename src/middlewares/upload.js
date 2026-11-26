@@ -1,7 +1,7 @@
-const multer = require('multer');
-const { maxUploadBytes } = require('../config/env');
-const ApiError = require('../utils/ApiError');
-const { ALLOWED_MIME_TYPES } = require('../utils/fileType');
+import multer from 'multer';
+import { maxUploadBytes } from '../config/env.js';
+import ApiError from '../utils/ApiError.js';
+import { ALLOWED_MIME_TYPES } from '../utils/fileType.js';
 
 const MAX_FILES = 10;
 
@@ -40,4 +40,4 @@ const upload = (req, res, next) => {
   });
 };
 
-module.exports = upload;
+export default upload;

@@ -1,12 +1,10 @@
-module.exports = {
-  ...require('./crud.services'),
-  authService: require('./auth.service'),
-  profileService: require('./profile.service'),
-  siteSettingService: require('./siteSetting.service'),
-  projectService: require('./project.service'),
-  sectionService: require('./section.service'),
-  sectionItemService: require('./sectionItem.service'),
-  contactMessageService: require('./contactMessage.service'),
-  portfolioService: require('./portfolio.service'),
-  mediaService: require('./media.service'),
-};
+export * from './crud.services.js';
+export { default as authService } from './auth.service.js';
+export { default as profileService } from './profile.service.js';
+export { default as siteSettingService } from './siteSetting.service.js';
+export { default as projectService } from './project.service.js';
+export { default as sectionService } from './section.service.js';
+export { default as sectionItemService } from './sectionItem.service.js';
+export { default as contactMessageService } from './contactMessage.service.js';
+export { default as portfolioService } from './portfolio.service.js';
+export { default as mediaService } from './media.service.js';

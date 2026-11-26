@@ -1,8 +1,8 @@
-const { portfolioService } = require('../services');
-const { success } = require('../utils/response');
+import portfolioService from '../services/portfolio.service.js';
+import { success } from '../utils/response.js';
 
 const getPortfolio = async (req, res) => {
   success(res, await portfolioService.getPublicPortfolio());
 };
 
-module.exports = { getPortfolio };
+export { getPortfolio };

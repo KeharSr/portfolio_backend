@@ -1,6 +1,6 @@
-require('dotenv').config();
-const bcrypt = require('bcryptjs');
-const { PrismaClient } = require('@prisma/client');
+import 'dotenv/config';
+import bcrypt from 'bcryptjs';
+import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
@@ -53,6 +53,6 @@ async function main() {
 main()
   .catch((e) => {
     console.error(e);
-    process.exit(1);
+    process.exitCode = 1;
   })
   .finally(() => prisma.$disconnect());

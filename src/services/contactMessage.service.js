@@ -1,11 +1,12 @@
-const BaseService = require('./base.service');
-const { contactMessageRepository } = require('../repositories');
+import BaseService from './base.service.js';
+import contactMessageRepository from '../repositories/contactMessage.repository.js';
 
 class ContactMessageService extends BaseService {
   constructor() {
     super(contactMessageRepository, {
       name: 'Message',
       filterableFields: ['isRead'],
+      booleanFields: ['isRead'],
       hasVisibility: false,
     });
   }
@@ -15,4 +16,4 @@ class ContactMessageService extends BaseService {
   }
 }
 
-module.exports = new ContactMessageService();
+export default new ContactMessageService();

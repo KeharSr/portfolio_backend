@@ -1,5 +1,5 @@
-const { z } = require('zod');
-const { Prisma } = require('@prisma/client');
+import { z } from 'zod';
+import { Prisma } from '@prisma/client';
 
 // NOTE: no .default() here on purpose — Prisma applies defaults on create,
 // and defaults would otherwise overwrite fields on partial updates.
@@ -20,7 +20,10 @@ const idParam = z.object({ id: z.uuid() });
 const reorderSchema = z
   .array(z.object({ id: z.uuid(), order: z.number().int().min(0) }))
   .min(1)
-  .max(500);
+  .max(500)
+  .refine((items) => new Set(items.map((item) => item.id)).size === items.length, {
+    message: 'Each item may only appear once',
+  });
 
 // Update schemas must not be empty.
 const nonEmpty = (schema) =>
@@ -31,7 +34,7 @@ const crudSchemas = (shape) => {
   return { create: base, update: nonEmpty(base.partial()) };
 };
 
-module.exports = {
+export {
   z,
   str,
   optStr,

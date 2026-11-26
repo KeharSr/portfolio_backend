@@ -1,5 +1,5 @@
-const ApiError = require('../utils/ApiError');
-const { siteSettingRepository } = require('../repositories');
+import ApiError from '../utils/ApiError.js';
+import siteSettingRepository from '../repositories/siteSetting.repository.js';
 
 class SiteSettingService {
   list() {
@@ -22,10 +22,8 @@ class SiteSettingService {
     return siteSettingRepository.upsertByKey(key, { value, description });
   }
 
-  async bulkUpsert(entries) {
-    return Promise.all(
-      Object.entries(entries).map(([key, value]) => siteSettingRepository.upsertByKey(key, { value })),
-    );
+  bulkUpsert(entries) {
+    return siteSettingRepository.bulkUpsert(entries);
   }
 
   async remove(key) {
@@ -34,4 +32,4 @@ class SiteSettingService {
   }
 }
 
-module.exports = new SiteSettingService();
+export default new SiteSettingService();

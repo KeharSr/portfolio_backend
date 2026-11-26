@@ -1,4 +1,4 @@
-const slugify = require('../utils/slugify');
+import slugify from '../utils/slugify.js';
 
 // Generates a slug from `source` that is not used by any other record.
 const uniqueSlug = async (repository, source, excludeId) => {
@@ -14,4 +14,4 @@ const uniqueSlug = async (repository, source, excludeId) => {
   }
 };
 
-module.exports = uniqueSlug;
+export default uniqueSlug;

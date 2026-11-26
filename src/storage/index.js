@@ -1,4 +1,6 @@
-const { cloudinaryUrl } = require('../config/env');
+import { cloudinaryUrl } from '../config/env.js';
 
-// Cloudinary when configured (needed on hosts with temporary disks, like Render), else local disk.
-module.exports = cloudinaryUrl ? require('./cloudinary.storage') : require('./local.storage');
+// Load only the configured storage provider.
+const storage = await import(cloudinaryUrl ? './cloudinary.storage.js' : './local.storage.js');
+
+export default storage;

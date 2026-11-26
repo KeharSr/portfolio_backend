@@ -1,4 +1,4 @@
-const {
+import {
   z,
   str,
   optStr,
@@ -11,7 +11,7 @@ const {
   json,
   nonEmpty,
   crudSchemas,
-} = require('./common');
+} from './common.js';
 
 const auth = {
   register: z.object({
@@ -202,7 +202,7 @@ const contactMessage = {
   markRead: z.object({ isRead: z.boolean().optional() }).strict(),
 };
 
-module.exports = {
+export {
   auth,
   profile,
   settings,

@@ -45,4 +45,4 @@ const detectFileType = (buf) => {
 
 const ALLOWED_MIME_TYPES = Object.values(TYPES).map((t) => t.mime);
 
-module.exports = { detectFileType, svgIsUnsafe, ALLOWED_MIME_TYPES };
+export { detectFileType, svgIsUnsafe, ALLOWED_MIME_TYPES };

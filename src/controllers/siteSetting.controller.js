@@ -1,5 +1,5 @@
-const { siteSettingService } = require('../services');
-const { success } = require('../utils/response');
+import siteSettingService from '../services/siteSetting.service.js';
+import { success } from '../utils/response.js';
 
 const list = async (req, res) => {
   const data = req.query.format === 'map' ? await siteSettingService.asMap() : await siteSettingService.list();
@@ -23,4 +23,4 @@ const remove = async (req, res) => {
   success(res, null, 200, 'Setting deleted');
 };
 
-module.exports = { list, get, upsert, bulkUpsert, remove };
+export { list, get, upsert, bulkUpsert, remove };

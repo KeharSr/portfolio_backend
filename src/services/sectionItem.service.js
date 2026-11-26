@@ -1,6 +1,7 @@
-const BaseService = require('./base.service');
-const ApiError = require('../utils/ApiError');
-const { sectionItemRepository, sectionRepository } = require('../repositories');
+import BaseService from './base.service.js';
+import ApiError from '../utils/ApiError.js';
+import sectionItemRepository from '../repositories/sectionItem.repository.js';
+import sectionRepository from '../repositories/section.repository.js';
 
 class SectionItemService extends BaseService {
   constructor() {
@@ -45,7 +46,13 @@ class SectionItemService extends BaseService {
   }
 
   async reorderInSection(sectionId, items) {
-    const existing = await this.listBySection(sectionId, { includeHidden: true });
+    await this.ensureSection(sectionId, true);
+    // Fetch only IDs in this request instead of loading every item and its content.
+    const existing = await this.repository.findMany({
+      where: { sectionId, id: { in: items.map((item) => item.id) } },
+      select: { id: true },
+      orderBy: [],
+    });
     const ids = new Set(existing.map((i) => i.id));
     if (items.some((i) => !ids.has(i.id))) {
       throw ApiError.badRequest('All items must belong to this section');
@@ -54,4 +61,4 @@ class SectionItemService extends BaseService {
   }
 }
 
-module.exports = new SectionItemService();
+export default new SectionItemService();

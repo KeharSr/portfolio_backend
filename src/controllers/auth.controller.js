@@ -1,5 +1,5 @@
-const { authService } = require('../services');
-const { success } = require('../utils/response');
+import authService from '../services/auth.service.js';
+import { success } from '../utils/response.js';
 
 const register = async (req, res) => {
   success(res, await authService.register(req.body), 201, 'Registered');
@@ -18,4 +18,4 @@ const changePassword = async (req, res) => {
   success(res, null, 200, 'Password updated');
 };
 
-module.exports = { register, login, me, changePassword };
+export { register, login, me, changePassword };

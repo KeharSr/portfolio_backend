@@ -1,6 +1,6 @@
-const fs = require('fs/promises');
-const path = require('path');
-const { uploadDir } = require('../config/env');
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { uploadDir } from '../config/env.js';
 
 /**
  * Stores files on the local disk under UPLOAD_DIR; app.js serves them at /uploads.
@@ -26,4 +26,4 @@ const remove = async (key) => {
 // Path relative to the API origin.
 const publicPath = (key) => `/uploads/${key}`;
 
-module.exports = { save, remove, publicPath };
+export { save, remove, publicPath };

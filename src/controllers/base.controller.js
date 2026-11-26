@@ -1,4 +1,4 @@
-const { success } = require('../utils/response');
+import { success } from '../utils/response.js';
 
 /**
  * Generic HTTP layer for a CRUD service: reads the request,
@@ -50,4 +50,4 @@ class BaseController {
   };
 }
 
-module.exports = BaseController;
+export default BaseController;

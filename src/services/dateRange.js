@@ -1,4 +1,4 @@
-const ApiError = require('../utils/ApiError');
+import ApiError from '../utils/ApiError.js';
 
 // Shared rules for records with a start/end date and an "isCurrent" flag.
 const normaliseDateRange = (data, existing) => {
@@ -15,4 +15,4 @@ const normaliseDateRange = (data, existing) => {
   return result;
 };
 
-module.exports = normaliseDateRange;
+export default normaliseDateRange;

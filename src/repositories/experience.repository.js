@@ -1,4 +1,4 @@
-const BaseRepository = require('./base.repository');
+import BaseRepository from './base.repository.js';
 
 class ExperienceRepository extends BaseRepository {
   constructor() {
@@ -6,4 +6,4 @@ class ExperienceRepository extends BaseRepository {
   }
 }
 
-module.exports = new ExperienceRepository();
+export default new ExperienceRepository();

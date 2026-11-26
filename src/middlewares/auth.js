@@ -1,6 +1,6 @@
-const jwt = require('jsonwebtoken');
-const { jwtSecret } = require('../config/env');
-const ApiError = require('../utils/ApiError');
+import jwt from 'jsonwebtoken';
+import { jwtSecret } from '../config/env.js';
+import ApiError from '../utils/ApiError.js';
 
 const extractUser = (req) => {
   const header = req.headers.authorization || '';
@@ -28,4 +28,4 @@ const optionalAuth = (req, res, next) => {
   next();
 };
 
-module.exports = { requireAuth, optionalAuth };
+export { requireAuth, optionalAuth };

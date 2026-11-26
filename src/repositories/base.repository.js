@@ -1,4 +1,4 @@
-const prisma = require('../config/prisma');
+import prisma from '../config/prisma.js';
 
 /**
  * Generic data-access layer around a Prisma model delegate.
@@ -12,8 +12,8 @@ class BaseRepository {
     this.defaultOrderBy = defaultOrderBy;
   }
 
-  findMany({ where = {}, orderBy = this.defaultOrderBy, include, skip, take } = {}) {
-    return this.model.findMany({ where, orderBy, include, skip, take });
+  findMany({ where = {}, orderBy = this.defaultOrderBy, include, select, skip, take } = {}) {
+    return this.model.findMany({ where, orderBy, include, select, skip, take });
   }
 
   count(where = {}) {
@@ -48,4 +48,4 @@ class BaseRepository {
   }
 }
 
-module.exports = BaseRepository;
+export default BaseRepository;

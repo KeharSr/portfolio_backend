@@ -1,12 +1,10 @@
-const BaseController = require('./base.controller');
-const services = require('../services');
+import BaseController from './base.controller.js';
+import * as services from '../services/crud.services.js';
 
-module.exports = {
-  socialLinkController: new BaseController(services.socialLinkService),
-  skillController: new BaseController(services.skillService),
-  experienceController: new BaseController(services.experienceService),
-  educationController: new BaseController(services.educationService),
-  certificationController: new BaseController(services.certificationService),
-  serviceController: new BaseController(services.serviceService),
-  testimonialController: new BaseController(services.testimonialService),
-};
+export const socialLinkController = new BaseController(services.socialLinkService);
+export const skillController = new BaseController(services.skillService);
+export const experienceController = new BaseController(services.experienceService);
+export const educationController = new BaseController(services.educationService);
+export const certificationController = new BaseController(services.certificationService);
+export const serviceController = new BaseController(services.serviceService);
+export const testimonialController = new BaseController(services.testimonialService);

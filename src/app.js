@@ -1,11 +1,11 @@
-const path = require('path');
-const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
-const morgan = require('morgan');
-const { corsOrigin, nodeEnv, uploadDir, trustProxy } = require('./config/env');
-const routes = require('./routes');
-const { notFound, errorHandler } = require('./middlewares/errorHandler');
+import path from 'node:path';
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import { corsOrigin, nodeEnv, uploadDir, trustProxy } from './config/env.js';
+import routes from './routes/index.js';
+import { notFound, errorHandler } from './middlewares/errorHandler.js';
 
 const app = express();
 
@@ -43,4 +43,4 @@ app.use('/api', routes);
 app.use(notFound);
 app.use(errorHandler);
 
-module.exports = app;
+export default app;

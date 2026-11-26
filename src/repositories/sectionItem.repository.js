@@ -1,4 +1,4 @@
-const BaseRepository = require('./base.repository');
+import BaseRepository from './base.repository.js';
 
 class SectionItemRepository extends BaseRepository {
   constructor() {
@@ -6,4 +6,4 @@ class SectionItemRepository extends BaseRepository {
   }
 }
 
-module.exports = new SectionItemRepository();
+export default new SectionItemRepository();

@@ -1,5 +1,5 @@
-const { profileService } = require('../services');
-const { success } = require('../utils/response');
+import profileService from '../services/profile.service.js';
+import { success } from '../utils/response.js';
 
 const get = async (req, res) => {
   success(res, await profileService.get());
@@ -9,4 +9,4 @@ const upsert = async (req, res) => {
   success(res, await profileService.upsert(req.body), 200, 'Profile saved');
 };
 
-module.exports = { get, upsert };
+export { get, upsert };

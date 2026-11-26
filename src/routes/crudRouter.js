@@ -1,7 +1,7 @@
-const { Router } = require('express');
-const validate = require('../middlewares/validate');
-const { requireAuth, optionalAuth } = require('../middlewares/auth');
-const { idParam, reorderSchema } = require('../validators/common');
+import { Router } from 'express';
+import validate from '../middlewares/validate.js';
+import { requireAuth, optionalAuth } from '../middlewares/auth.js';
+import { idParam, reorderSchema } from '../validators/common.js';
 
 /**
  * Standard CRUD routes:
@@ -28,4 +28,4 @@ const crudRouter = (controller, schemas, { extend } = {}) => {
   return router;
 };
 
-module.exports = crudRouter;
+export default crudRouter;

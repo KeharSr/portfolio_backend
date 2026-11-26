@@ -1,20 +1,15 @@
-const ApiError = require('../utils/ApiError');
-
-const parseQueryValue = (value) => {
-  if (value === 'true') return true;
-  if (value === 'false') return false;
-  return value;
-};
+import ApiError from '../utils/ApiError.js';
 
 /**
  * Generic business-logic layer. Knows nothing about HTTP;
  * delegates persistence to a repository.
  */
 class BaseService {
-  constructor(repository, { name = 'Resource', filterableFields = [], hasVisibility = true } = {}) {
+  constructor(repository, { name = 'Resource', filterableFields = [], booleanFields = [], hasVisibility = true } = {}) {
     this.repository = repository;
     this.name = name;
     this.filterableFields = filterableFields;
+    this.booleanFields = booleanFields;
     this.hasVisibility = hasVisibility;
   }
 
@@ -22,7 +17,16 @@ class BaseService {
     const where = {};
     for (const field of this.filterableFields) {
       if (query[field] !== undefined && query[field] !== '') {
-        where[field] = parseQueryValue(query[field]);
+        const value = query[field];
+        if (typeof value !== 'string') throw ApiError.badRequest(`${field} must be a single value`);
+        if (this.booleanFields.includes(field)) {
+          if (value !== 'true' && value !== 'false') {
+            throw ApiError.badRequest(`${field} must be true or false`);
+          }
+          where[field] = value === 'true';
+        } else {
+          where[field] = value;
+        }
       }
     }
     if (this.hasVisibility && !includeHidden) where.isVisible = true;
@@ -66,4 +70,4 @@ class BaseService {
   }
 }
 
-module.exports = BaseService;
+export default BaseService;

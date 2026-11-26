@@ -1,5 +1,5 @@
-const ApiError = require('../utils/ApiError');
-const { profileRepository } = require('../repositories');
+import ApiError from '../utils/ApiError.js';
+import profileRepository from '../repositories/profile.repository.js';
 
 class ProfileService {
   async get() {
@@ -17,4 +17,4 @@ class ProfileService {
   }
 }
 
-module.exports = new ProfileService();
+export default new ProfileService();

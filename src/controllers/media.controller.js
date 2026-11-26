@@ -1,6 +1,6 @@
-const { mediaService } = require('../services');
-const { publicUrl } = require('../config/env');
-const { success } = require('../utils/response');
+import mediaService from '../services/media.service.js';
+import { publicUrl } from '../config/env.js';
+import { success } from '../utils/response.js';
 
 const baseUrl = (req) => publicUrl || `${req.protocol}://${req.get('host')}`;
 
@@ -31,4 +31,4 @@ const remove = async (req, res) => {
   success(res, null, 200, 'File deleted');
 };
 
-module.exports = { upload, list, getById, update, remove };
+export { upload, list, getById, update, remove };
