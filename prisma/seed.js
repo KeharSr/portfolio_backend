@@ -1,18 +1,16 @@
 import 'dotenv/config';
-import bcrypt from 'bcryptjs';
 import { PrismaClient } from '@prisma/client';
+import { seedAdmin } from './seedAdmin.js';
 
 const prisma = new PrismaClient();
 
 async function main() {
-  const email = process.env.ADMIN_EMAIL || 'admin@example.com';
-  const password = process.env.ADMIN_PASSWORD || 'admin12345';
-
-  await prisma.user.upsert({
-    where: { email },
-    update: {},
-    create: { email, name: 'Admin', password: await bcrypt.hash(password, 10) },
+  const admin = await seedAdmin(prisma, {
+    email: process.env.ADMIN_EMAIL,
+    password: process.env.ADMIN_PASSWORD,
+    previousEmail: process.env.ADMIN_PREVIOUS_EMAIL,
   });
+  const email = admin.email;
 
   if (!(await prisma.profile.findFirst())) {
     await prisma.profile.create({

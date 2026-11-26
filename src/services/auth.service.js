@@ -3,12 +3,17 @@ import jwt from 'jsonwebtoken';
 import ApiError from '../utils/ApiError.js';
 import { jwtSecret, jwtExpiresIn, allowRegistration } from '../config/env.js';
 import userRepository from '../repositories/user.repository.js';
+import { credentialVersion } from '../utils/credentialVersion.js';
 
 const sanitize = ({ password, ...user }) => user;
 
 class AuthService {
   signToken(user) {
-    return jwt.sign({ id: user.id, email: user.email }, jwtSecret, { expiresIn: jwtExpiresIn });
+    return jwt.sign({
+      id: user.id,
+      email: user.email,
+      credentialVersion: credentialVersion(user.password),
+    }, jwtSecret, { expiresIn: jwtExpiresIn });
   }
 
   // The first admin can always register; afterwards only if ALLOW_REGISTRATION=true.

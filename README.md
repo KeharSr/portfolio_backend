@@ -49,7 +49,7 @@ Prisma is created; relative upload directories resolve from the project root.
 cp .env.example .env          # set DATABASE_URL and JWT_SECRET
 npm install
 npx prisma migrate dev        # create tables
-npm run seed                  # create the admin user (ADMIN_EMAIL / ADMIN_PASSWORD) and sample content
+npm run seed                  # create/update admin credentials and add missing sample content
 npm run dev                   # http://localhost:5000/api
 ```
 
@@ -59,6 +59,30 @@ Run `npm test` for the regression suite. It uses Node's built-in test runner and
 does not need PostgreSQL or Cloudinary. On Windows PowerShell with script execution
 disabled, use `npm.cmd test` and `npm.cmd run dev`. Database migrations and seed data
 still require your configured PostgreSQL instance.
+
+### Change admin credentials with the seed
+
+Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` explicitly in `.env`. Seeding updates the
+password for that email, or creates the admin if it does not exist. To rename an
+existing admin and change its password together, also set its current email:
+
+```dotenv
+ADMIN_PREVIOUS_EMAIL=old@example.com
+ADMIN_EMAIL=new@example.com
+ADMIN_PASSWORD=your-new-password
+```
+
+Run `npm run seed` (or `npm.cmd run seed` on Windows). After a successful rename,
+remove `ADMIN_PREVIOUS_EMAIL` so future seeds target the new email. Renaming keeps
+the same user ID and name. If the new email already exists, its duplicate user is
+deleted within the same transaction before renaming the original admin. A missing
+previous email causes an error. Unrelated admin accounts are preserved. Existing
+portfolio content is preserved. These credentials belong to the database selected
+by `DATABASE_URL`; local and hosted apps using that database share the change.
+
+Authenticated requests verify the account's current email and password version.
+Changing credentials or deleting the account invalidates its earlier tokens.
+Tokens issued before this version was deployed also require a fresh login.
 
 ## Auth
 
